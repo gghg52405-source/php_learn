@@ -1,0 +1,33 @@
+services:
+  # សេវាកម្មសម្រាប់ PHP និង Web Server (Apache)
+  app:
+    image: php:8.2-apache
+    container_name: php-app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    networks:
+      - php-network
+
+  # សេវាកម្មសម្រាប់ Database (MySQL)
+  db:
+    image: mysql:8.0
+    container_name: php-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: my_database
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - php-network
+
+networks:
+  php-network:
+    driver: bridge
+
+volumes:
+  db_data:
